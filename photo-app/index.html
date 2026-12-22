@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="相片整理">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>相片整理</title>
+<style>
+:root{color-scheme:light dark;--a:#0a6c74}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,sans-serif;padding:env(safe-area-inset-top) 12px calc(90px + env(safe-area-inset-bottom))}
+h1{font-size:20px}h2{font-size:17px;margin:20px 0 6px}
+button,.btn{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--a);color:#fff;display:inline-block;margin:4px 4px 4px 0}
+button.s{background:#8884;color:inherit}
+input,textarea,select{font:inherit;width:100%;padding:8px;border-radius:8px;border:1px solid #8886}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.t{position:relative;padding:0;margin:0;background:none;aspect-ratio:1}
+.t img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+.t.sel img{outline:4px solid #f5a000;outline-offset:-4px}
+.t span{position:absolute;left:3px;bottom:3px;background:#000a;color:#fff;font-size:11px;padding:0 4px;border-radius:4px;max-width:95%;overflow:hidden;white-space:nowrap}
+.card{border:1px solid #8884;border-radius:12px;padding:8px;margin:8px 0}
+.card img{width:100%;border-radius:8px}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:Canvas;border-top:1px solid #8884}
+dialog{border:0;border-radius:14px;max-width:90vw;width:340px;white-space:pre-line}
+dialog::backdrop{background:#0008}
+.note{font-size:13px;opacity:.75}
+</style>
+</head>
+<body>
+<h1>相片整理　12/18–12/21</h1>
+<p class="note" id="status">相片只在這支手機上處理，不會上傳。</p>
+<main id="main"></main>
+<div id="bar"></div>
+<dialog id="dlg"><p id="msg"></p><button id="yes">確認執行</button><button id="no" class="s">取消</button></dialog>
+<input id="file" type="file" accept="image/*" multiple hidden>
+<script src="app.js"></script>
+</body>
+</html>

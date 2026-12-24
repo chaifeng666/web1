@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="相片整理">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>相片整理</title>
@@ -37,6 +37,9 @@ dialog::backdrop{background:#0008}
 <div id="bar"></div>
 <dialog id="dlg"><p id="msg"></p><button id="yes">確認執行</button><button id="no" class="s">取消</button></dialog>
 <input id="file" type="file" accept="image/*" multiple hidden>
+<input id="quickfile" type="file" accept="image/*" multiple hidden>
+<script src="tf.min.js"></script>
+<script src="coco-ssd.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
